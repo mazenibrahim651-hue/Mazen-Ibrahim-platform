@@ -45,7 +45,7 @@ export default async function HomePage() {
           name: "Mazen Ibrahim",
           jobTitle: "Business Growth Strategist",
           url: SITE_URL,
-          ...(settings.profilePhotoUrl ? { image: settings.profilePhotoUrl } : {}),
+          ...(settings.profilePhotoUrl ? { image: new URL(settings.profilePhotoUrl, SITE_URL).toString() } : {}),
           ...(sameAs.length ? { sameAs } : {}),
           areaServed: ["Egypt", "Saudi Arabia", "United Arab Emirates", "Qatar", "Kuwait"],
         }}
@@ -74,7 +74,7 @@ export default async function HomePage() {
             </div>
           </div>
           <Portrait
-            src={settings.profilePhotoUrl || "/WhatsApp Image 2026-12-03 at 12.01.08 AM.jpeg"}
+            src={settings.aboutPhotoUrl || settings.profilePhotoUrl}
             alt={lang === "ar" ? "مازن إبراهيم" : "Mazen Ibrahim"}
             lang={lang}
             className="aspect-[4/5] w-full max-w-sm justify-self-center rounded-2xl"

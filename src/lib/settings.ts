@@ -30,8 +30,9 @@ const EMPTY_SOCIAL: SocialLinks = { instagram: "", tiktok: "", linkedin: "", you
 export const DEFAULT_SETTINGS: PublicSettings = {
   whatsappNumber: "",
   contactEmail: "",
-  profilePhotoUrl: "",
-  aboutPhotoUrl: "",
+  // Real photos shipped in /public; an https URL in Admin → Settings overrides them.
+  profilePhotoUrl: "/images/mazen-ibrahim-portrait.jpg",
+  aboutPhotoUrl: "/images/mazen-ibrahim-jeddah.jpg",
   social: EMPTY_SOCIAL,
   ga4Id: "",
   metaPixelId: "",
@@ -72,8 +73,8 @@ export const getPublicSettings = cache(async (): Promise<PublicSettings> => {
     const wa = str(map.get("whatsapp_number")).replace(/\D/g, "");
     if (wa) s.whatsappNumber = wa;
     s.contactEmail = str(map.get("contact_email"));
-    s.profilePhotoUrl = safeUrl(str(map.get("profile_photo_url")));
-    s.aboutPhotoUrl = safeUrl(str(map.get("about_photo_url")));
+    s.profilePhotoUrl = safeUrl(str(map.get("profile_photo_url"))) || s.profilePhotoUrl;
+    s.aboutPhotoUrl = safeUrl(str(map.get("about_photo_url"))) || s.aboutPhotoUrl;
     const social = (map.get("social_links") || {}) as Partial<SocialLinks>;
     s.social = Object.fromEntries(
       Object.keys(EMPTY_SOCIAL).map((k) => [k, safeUrl(str(social[k as keyof SocialLinks]))]),
