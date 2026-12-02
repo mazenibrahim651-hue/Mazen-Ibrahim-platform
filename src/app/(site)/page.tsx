@@ -74,7 +74,7 @@ export default async function HomePage() {
             </div>
           </div>
           <Portrait
-            src={settings.profilePhotoUrl}
+            src={settings.profilePhotoUrl || "/WhatsApp Image 2026-12-03 at 12.01.08 AM.jpeg"}
             alt={lang === "ar" ? "مازن إبراهيم" : "Mazen Ibrahim"}
             lang={lang}
             className="aspect-[4/5] w-full max-w-sm justify-self-center rounded-2xl"
