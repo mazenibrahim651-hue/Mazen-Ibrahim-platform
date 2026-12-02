@@ -52,10 +52,10 @@ export function TrustFacts({ lang, light }: { lang: Lang; light?: boolean }) {
   return (
     <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
       {facts.map((f) => (
-        <div key={f.l.en} className={cx("rounded-xl border p-5", light ? "border-white/15" : "border-line bg-white")}>
-          <dt className={cx("order-2 mt-1 text-sm", light ? "text-white/70" : "text-muted")}>{f.l[lang]}</dt>
-          <dd className={cx("tabular text-2xl font-bold", light ? "text-white" : "text-navy")} dir="ltr" style={{ textAlign: "start" }}>
-            {f.n}
+        <div key={f.l.en} className={cx("flex flex-col-reverse rounded-xl border p-5", light ? "border-white/15" : "border-line bg-white")}>
+          <dt className={cx("mt-1 text-sm", light ? "text-white/70" : "text-muted")}>{f.l[lang]}</dt>
+          <dd className={cx("tabular text-2xl font-bold", light ? "text-white" : "text-navy")}>
+            <bdi dir="ltr">{f.n}</bdi>
           </dd>
         </div>
       ))}

@@ -4,6 +4,7 @@ import "./globals.css";
 import { SITE_URL } from "@/lib/env";
 import { dirOf } from "@/lib/i18n";
 import { getLang } from "@/lib/lang-server";
+import { HtmlLangSync } from "@/components/site/client-bits";
 
 const plexArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic"],
@@ -38,7 +39,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const lang = await getLang();
   return (
     <html lang={lang} dir={dirOf(lang)} className={`${plexArabic.variable} ${inter.variable}`}>
-      <body className="min-h-dvh antialiased">{children}</body>
+      <body className="min-h-dvh antialiased">
+        <HtmlLangSync />
+        {children}
+      </body>
     </html>
   );
 }

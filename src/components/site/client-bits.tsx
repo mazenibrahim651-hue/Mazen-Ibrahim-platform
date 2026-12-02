@@ -139,3 +139,14 @@ export function StickyCta({ label, target = "apply", serviceType }: { label: str
     </div>
   );
 }
+
+/** Keeps <html lang/dir> correct after client-side navigation between /x and /en/x. */
+export function HtmlLangSync() {
+  const pathname = usePathname();
+  useEffect(() => {
+    const en = pathname === "/en" || pathname.startsWith("/en/") || pathname.startsWith("/admin");
+    document.documentElement.lang = en ? "en" : "ar";
+    document.documentElement.dir = en ? "ltr" : "rtl";
+  }, [pathname]);
+  return null;
+}

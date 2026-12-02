@@ -10,7 +10,8 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const MIN_FILL_MS = 3000; // faster than this is almost certainly a bot
-const DB_LIMIT_PER_HOUR = 6;
+const DB_LIMIT_PER_HOUR = Number(process.env.LEAD_RATE_LIMIT_PER_HOUR) || 6;
+const BURST_LIMIT = Number(process.env.LEAD_RATE_LIMIT_BURST) || 8; // per 10 minutes, per instance
 const DUPLICATE_WINDOW_HOURS = 24;
 
 function json(status: number, body: Record<string, unknown>) {
@@ -80,7 +81,7 @@ export async function POST(req: NextRequest) {
   if (!sameOrigin(req)) return json(403, { ok: false, error: "forbidden" });
 
   const ip = clientIp(req.headers);
-  if (!rateLimit(`lead:${ip}`, 8, 10 * 60 * 1000)) return json(429, { ok: false, error: "rate_limited" });
+  if (!rateLimit(`lead:${ip}`, BURST_LIMIT, 10 * 60 * 1000)) return json(429, { ok: false, error: "rate_limited" });
 
   let body: unknown;
   try {

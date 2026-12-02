@@ -16,7 +16,8 @@ const NAV = [
 export function LangSwitch({ lang, path, className }: { lang: Lang; path: string; className?: string }) {
   const other: Lang = lang === "ar" ? "en" : "ar";
   return (
-    <Link
+    // Plain <a>: switching language must be a full navigation so <html lang/dir> update.
+    <a
       href={localePath(path, other)}
       hrefLang={other}
       lang={other}
@@ -31,7 +32,7 @@ export function LangSwitch({ lang, path, className }: { lang: Lang; path: string
         /
       </span>
       <span className={lang === "en" ? "text-navy" : "text-muted"}>EN</span>
-    </Link>
+    </a>
   );
 }
 
