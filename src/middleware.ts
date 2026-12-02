@@ -27,7 +27,7 @@ export async function middleware(request: NextRequest) {
   // ---- Admin: refresh the Supabase session and require a signed-in user ----
   let response = NextResponse.next({ request: { headers: requestHeaders } });
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const anon = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !anon) {
     // Not configured: only the login page (which explains the situation) is reachable.
     if (pathname !== "/admin/login") return NextResponse.redirect(new URL("/admin/login", request.url));

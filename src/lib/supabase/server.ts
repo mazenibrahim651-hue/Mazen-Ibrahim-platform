@@ -37,7 +37,8 @@ export function createAnonClient() {
  * that have already validated input (lead creation, analytics ingest).
  */
 export function createServiceClient() {
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  // New "secret" key (sb_secret_…) or legacy service-role JWT. Server-only.
+  const key = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!isSupabaseConfigured || !key) return null;
   return createPlainClient(SUPABASE_URL, key, {
     auth: { persistSession: false, autoRefreshToken: false },

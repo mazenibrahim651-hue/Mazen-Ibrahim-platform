@@ -172,7 +172,7 @@ test.describe("security", () => {
 
   test("public REST endpoint exposes no leads with the anon key", async ({ request }) => {
     const r = await request.get(`${process.env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/leads?select=*`, {
-      headers: { apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, Authorization: `Bearer ${process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY}` },
+      headers: { apikey: (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)! },
     });
     expect([401, 403]).toContain(r.status());
   });

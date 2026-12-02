@@ -16,11 +16,11 @@ Nothing has been deployed yet. Deploy a **preview** first; do not change DNS or 
    | --- | --- | --- |
    | `NEXT_PUBLIC_SITE_URL` | `https://<preview or final domain>` | public |
    | `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL | public |
-   | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | anon key | public |
-   | `SUPABASE_SERVICE_ROLE_KEY` | service-role key | **server only** |
+   | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | `sb_publishable_…` | public |
+   | `SUPABASE_SECRET_KEY` | `sb_secret_…` | **server only** |
    | `LEAD_IP_SALT` | `openssl rand -hex 32` | **server only** |
 
-   Never prefix the service-role key with `NEXT_PUBLIC_`.
+   Never prefix the secret key with `NEXT_PUBLIC_`.
 3. Deploy the `phase-1-mvp` branch as a **Preview**. Smoke test:
    - `/links`, `/business-growth`, `/en/business-growth` render; AR is RTL.
    - Submit a test application → appears in `/admin/leads`. Delete it afterwards.

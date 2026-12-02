@@ -5,7 +5,8 @@
 1. Create a Supabase project (choose a region close to KSA/Egypt, e.g. Frankfurt or Mumbai).
 2. **Authentication → Providers → Email:** keep enabled. **Disable "Allow new users to sign up"**
    (Authentication → Settings). Staff accounts are created by the owner only.
-3. Copy from **Project Settings → API**: Project URL, `anon` key, `service_role` key.
+3. Copy from **Project Settings → API Keys**: Project URL, the **publishable** key (`sb_publishable_…`) and a **secret** key (`sb_secret_…`).
+   The legacy `anon` / `service_role` keys also work (see `.env.example`). The secret key goes only into Vercel's server environment, never into code, GitHub or chat.
 
 ## 2. Apply migrations
 
@@ -16,10 +17,12 @@ npx supabase link --project-ref YOUR_REF
 npx supabase db push            # applies supabase/migrations/*.sql
 ```
 
-or paste each file, in order, into **SQL Editor**:
+or, without the CLI, open **SQL Editor → New query**, paste the whole of
+`supabase/manual/phase1_all_migrations.sql` and click **Run** (run it once). It contains, in order:
 
 1. `20261202000001_init.sql` — tables, indexes, helper functions, RLS policies
 2. `20261202000002_defaults.sql` — service rows and empty settings (placeholders)
+3. `20261202000003_explicit_grants.sql` — explicit table privileges per role (RLS still filters rows)
 
 Do **not** run `supabase db reset` against production: it wipes data.
 
@@ -41,6 +44,9 @@ The script prints a temporary password for new users. Alternatively create the u
 insert into public.profiles (id, email, full_name, role)
 select id, email, 'Mazen Ibrahim', 'owner' from auth.users where email = 'owner@yourdomain.com';
 ```
+
+Without a terminal: create the user in **Authentication → Users → Add user** (tick *Auto Confirm User*),
+then run `supabase/manual/create_owner.sql` in the SQL Editor with your email filled in.
 
 A user without an active `profiles` row cannot see any lead, even when signed in.
 

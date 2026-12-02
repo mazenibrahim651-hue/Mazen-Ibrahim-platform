@@ -10,7 +10,7 @@ import { randomBytes } from "node:crypto";
 
 const [email, role = "assistant", ...nameParts] = process.argv.slice(2);
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const key = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
 if (!email || !["owner", "assistant"].includes(role) || !url || !key) {
   console.error("Usage: NEXT_PUBLIC_SUPABASE_URL=… SUPABASE_SERVICE_ROLE_KEY=… node scripts/create-staff.mjs <email> <owner|assistant> [full name]");
   process.exit(1);

@@ -19,7 +19,7 @@ function json(status: number, body: Record<string, unknown>) {
 }
 
 function ipHash(ip: string) {
-  const salt = process.env.LEAD_IP_SALT || process.env.SUPABASE_SERVICE_ROLE_KEY || "dev-salt";
+  const salt = process.env.LEAD_IP_SALT || process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || "dev-salt";
   return createHmac("sha256", salt).update(ip).digest("hex").slice(0, 32);
 }
 
