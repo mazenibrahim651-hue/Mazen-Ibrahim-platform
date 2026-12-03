@@ -161,13 +161,18 @@ export const RE_BUDGETS_EGP: Opt[] = [
 ];
 
 export const RE_BUDGETS_SAR: Opt[] = [
-  { value: "sar_lt1m", ar: "أقل من ١ مليون ريال", en: "Under SAR 1M" },
-  { value: "sar_1-2m", ar: "١ – ٢ مليون ريال", en: "SAR 1–2M" },
-  { value: "sar_2-4m", ar: "٢ – ٤ مليون ريال", en: "SAR 2–4M" },
-  { value: "sar_4m+", ar: "أكثر من ٤ مليون ريال", en: "Over SAR 4M" },
+  { value: "sar_lt500k", ar: "أقل من ٥٠٠ ألف ريال", en: "Under SAR 500,000" },
+  { value: "sar_500k-1m", ar: "من ٥٠٠ ألف لأقل من ١ مليون ريال", en: "SAR 500,000 to under 1 million" },
+  { value: "sar_1-2m", ar: "من ١ مليون لأقل من ٢ مليون ريال", en: "SAR 1 million to under 2 million" },
+  { value: "sar_2-4m", ar: "من ٢ إلى ٤ مليون ريال", en: "SAR 2 million to 4 million" },
+  { value: "sar_4m+", ar: "أكثر من ٤ مليون ريال", en: "Over SAR 4 million" },
 ];
 
-const RE_BUDGET_NOT_SURE: Opt = { value: "not_sure", ar: "لسه مش محدد", en: "Not decided yet" };
+/** Retired options: no longer offered, kept only so older CRM records still show a label. */
+export const RE_BUDGETS_LEGACY: Opt[] = [{ value: "sar_lt1m", ar: "أقل من ١ مليون ريال (خيار قديم)", en: "Under SAR 1M (old option)" }];
+
+const RE_BUDGET_NOT_SURE_EGP: Opt = { value: "not_sure", ar: "لسه مش محدد", en: "Not decided yet" };
+const RE_BUDGET_NOT_SURE: Opt = { value: "not_sure", ar: "الميزانية لسه مش محددة", en: "Budget not decided yet" };
 
 export const RE_BUDGETS: Opt[] = [...RE_BUDGETS_EGP, ...RE_BUDGETS_SAR, RE_BUDGET_NOT_SURE];
 
@@ -177,7 +182,7 @@ export function reOptionsForMarket(market: string | undefined) {
   const sa = market === "saudi";
   return {
     locations: eg ? [...RE_LOCATIONS_EG, RE_NOT_SURE] : sa ? [...RE_LOCATIONS_SA, RE_NOT_SURE] : RE_LOCATIONS,
-    budgets: eg ? [...RE_BUDGETS_EGP, RE_BUDGET_NOT_SURE] : sa ? [...RE_BUDGETS_SAR, RE_BUDGET_NOT_SURE] : RE_BUDGETS,
+    budgets: eg ? [...RE_BUDGETS_EGP, RE_BUDGET_NOT_SURE_EGP] : sa ? [...RE_BUDGETS_SAR, RE_BUDGET_NOT_SURE] : RE_BUDGETS,
   };
 }
 

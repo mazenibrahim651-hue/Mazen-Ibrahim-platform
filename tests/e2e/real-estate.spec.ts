@@ -27,6 +27,15 @@ test("real estate: Saudi-market investor applies; options follow the market; CRM
   await expect(loc).toHaveValue("");
   await expect(loc.locator('option[value="new_cairo"]')).toHaveCount(0);
   await loc.selectOption("riyadh");
+  const budget = form.getByLabel("الميزانية", { exact: true });
+  await expect(budget.locator("option:not([value=''])")).toHaveText([
+    "أقل من ٥٠٠ ألف ريال",
+    "من ٥٠٠ ألف لأقل من ١ مليون ريال",
+    "من ١ مليون لأقل من ٢ مليون ريال",
+    "من ٢ إلى ٤ مليون ريال",
+    "أكثر من ٤ مليون ريال",
+    "الميزانية لسه مش محددة",
+  ]);
   await form.getByLabel("الميزانية", { exact: true }).selectOption("sar_2-4m");
   await form.getByLabel("هدف الشراء", { exact: true }).selectOption("rental");
   await form.getByLabel("كاش", { exact: true }).check();
@@ -46,7 +55,7 @@ test("real estate: Saudi-market investor applies; options follow the market; CRM
   await page.goto(`/admin/leads/${lead.id}`);
   await expect(page.getByText("Real estate investor")).toBeVisible();
   await expect(page.getByText("Saudi Arabia · Riyadh")).toBeVisible();
-  await expect(page.getByText("Under SAR 1M").or(page.getByText("SAR 2–4M"))).toBeVisible();
+  await expect(page.getByText("SAR 2 million to 4 million")).toBeVisible();
 
   await db().from("leads").delete().eq("id", lead.id);
 });

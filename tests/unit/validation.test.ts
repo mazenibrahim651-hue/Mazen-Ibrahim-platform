@@ -118,6 +118,10 @@ describe("lead submission schema", () => {
     expect(
       leadSubmissionSchema.safeParse({ ...re, country: "SA", buyer_segment: "home_buyer", target_market: "saudi", preferred_location: "riyadh", budget_range: "sar_1-2m" }).success,
     ).toBe(true);
+    for (const b of ["sar_lt500k", "sar_500k-1m", "sar_1-2m", "sar_2-4m", "sar_4m+", "not_sure"]) {
+      expect(leadSubmissionSchema.safeParse({ ...re, target_market: "saudi", preferred_location: "jeddah", budget_range: b }).success, b).toBe(true);
+    }
+    expect(leadSubmissionSchema.safeParse({ ...re, budget_range: "sar_lt1m" }).success).toBe(false); // retired option
     expect(leadSubmissionSchema.safeParse({ ...re, buyer_segment: undefined }).success).toBe(false);
     expect(leadSubmissionSchema.safeParse({ ...re, target_market: "mars" }).success).toBe(false);
   });

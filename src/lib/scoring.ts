@@ -115,7 +115,7 @@ export type RealEstateScoreInput = {
 };
 
 export function scoreRealEstateLead(input: RealEstateScoreInput): ScoreResult {
-  const budget = f({ lt5m: 0.4, "5-10m": 0.6, "10-20m": 0.8, "20-40m": 1, "40m+": 1, sar_lt1m: 0.6, "sar_1-2m": 0.8, "sar_2-4m": 1, "sar_4m+": 1, not_sure: NEUTRAL }, input.budget_range);
+  const budget = f({ lt5m: 0.4, "5-10m": 0.6, "10-20m": 0.8, "20-40m": 1, "40m+": 1, sar_lt500k: 0.4, "sar_500k-1m": 0.6, "sar_1-2m": 0.8, "sar_2-4m": 1, "sar_4m+": 1, sar_lt1m: 0.5, not_sure: NEUTRAL }, input.budget_range);
   const timeline = f({ "3m": 1, "3-6m": 0.8, "6-12m": 0.5, exploring: 0.25 }, input.start_timeline, 0.4);
   const payment = f({ cash: 1, installments: 0.8, undecided: 0.6 }, input.payment_method);
   const purpose = input.investment_purpose ? (input.investment_purpose === "mixed" ? 0.8 : 1) : NEUTRAL;

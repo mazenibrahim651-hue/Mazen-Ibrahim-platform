@@ -72,5 +72,12 @@ describe("lead scoring", () => {
     expect(r.score).toBe(100);
     const low = scoreRealEstateLead({ budget_range: "lt5m", start_timeline: "exploring", payment_method: "undecided", investment_purpose: "mixed" });
     expect(low.score).toBeLessThan(50);
+    // Saudi riyal bands score in order, mirroring the Egyptian pound bands
+    const sar = ["sar_lt500k", "sar_500k-1m", "sar_1-2m", "sar_2-4m", "sar_4m+"].map(
+      (b) => scoreRealEstateLead({ budget_range: b, start_timeline: "3m", payment_method: "cash", investment_purpose: "rental" }).breakdown.budget,
+    );
+    expect(sar).toEqual([16, 24, 32, 40, 40]);
+    expect(scoreRealEstateLead({ budget_range: "sar_lt500k", start_timeline: "3m", payment_method: "cash", investment_purpose: "rental" }).breakdown.budget)
+      .toBe(scoreRealEstateLead({ budget_range: "lt5m", start_timeline: "3m", payment_method: "cash", investment_purpose: "rental" }).breakdown.budget);
   });
 });

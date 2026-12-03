@@ -6,7 +6,7 @@ import { LEAD_STATUSES, PRIORITIES, PRIORITY_LABEL, STATUS_LABEL } from "@/lib/v
 import { SERVICE_LABEL_EN } from "@/lib/services";
 import {
   BUDGET_RANGES, CHALLENGES, COMPANY_SIZES, COUNTRIES, DECISION_AUTHORITY, INDUSTRIES, RE_LOCATIONS, RE_PAYMENT,
-  RE_PURPOSES, RE_BUDGETS, RE_MARKETS, RE_SEGMENTS, REVENUE_RANGES, ROLES, SALES_TEAM_SIZES, START_TIMELINES, RE_TIMELINES, YEARS_IN_BUSINESS,
+  RE_PURPOSES, RE_BUDGETS, RE_BUDGETS_LEGACY, RE_MARKETS, RE_SEGMENTS, REVENUE_RANGES, ROLES, SALES_TEAM_SIZES, START_TIMELINES, RE_TIMELINES, YEARS_IN_BUSINESS,
   ACADEMY_CATEGORIES, labelOf,
 } from "@/lib/lead-options";
 import { FollowUpInput, LocalTime } from "@/components/admin/client";
@@ -136,7 +136,7 @@ export default async function LeadDetailPage({
                 <Row label="Market" value={labelOf(RE_MARKETS, re.target_market)} />
                 <Row label="Purpose" value={labelOf(RE_PURPOSES, re.investment_purpose)} />
                 <Row label="Location" value={labelOf(RE_LOCATIONS, re.preferred_location)} />
-                <Row label="Budget" value={labelOf(RE_BUDGETS, lead.budget_range)} />
+                <Row label="Budget" value={labelOf([...RE_BUDGETS, ...RE_BUDGETS_LEGACY], lead.budget_range)} />
                 <Row label="Payment" value={labelOf(RE_PAYMENT, re.payment_method)} />
                 <Row label="Timeline" value={labelOf(RE_TIMELINES, lead.start_timeline)} />
               </dl>
