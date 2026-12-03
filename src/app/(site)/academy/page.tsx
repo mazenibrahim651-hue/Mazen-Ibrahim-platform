@@ -36,8 +36,8 @@ export default async function AcademyPage() {
       <PageTracker serviceType="academy" />
       <Hero
         serviceType="academy"
-        eyebrow={lang === "ar" ? "أكاديمية وأدوات المبيعات" : "Sales Academy & Toolkit"}
-        title={lang === "ar" ? "أدوات وبرامج عملية تساعد فريقك يبيع بنظام." : "Practical tools and programs that help your team sell with a system."}
+        eyebrow={lang === "ar" ? "الأكاديمية · تدريب وتطوير الأفراد أونلاين" : "Academy · Individual Training Online"}
+        title={lang === "ar" ? "برامج تعليمية وتطبيقية في المبيعات والتفاوض وتطوير الأعمال." : "Practical learning programs in sales, negotiation and business development."}
         body={lang === "ar" ? "الأكاديمية تحت الإعداد. سجّل اهتمامك وقولنا إيه اللي يهمك علشان نبلغك أول ما المحتوى يكون جاهز." : "The academy is being prepared. Register your interest and tell us what matters to you; we'll let you know as content becomes available."}
         cta={lang === "ar" ? "سجّل اهتمامك" : "Register interest"}
       />

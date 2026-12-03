@@ -107,6 +107,7 @@ const DELIVERABLES = {
     "هيكل العمولات",
     "نظام إدارة المبيعات",
     "تقارير الأداء التجاري",
+    "شراكة استراتيجية مستمرة للتسويق والمبيعات",
   ],
   en: [
     "Commercial diagnosis",
@@ -124,6 +125,7 @@ const DELIVERABLES = {
     "Commission structure",
     "Sales management system",
     "Commercial performance reporting",
+    "Ongoing strategic marketing & sales partnership",
   ],
 };
 

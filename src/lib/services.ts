@@ -16,8 +16,8 @@ export const SERVICES: ServiceDef[] = [
     path: "/business-growth",
     name: { ar: "تطوير الأعمال وبناء أنظمة المبيعات", en: "Business Growth & Sales Systems" },
     short: {
-      ar: "تشخيص المشكلة التجارية الحقيقية وبناء نظام نمو ومبيعات قابل للقياس.",
-      en: "Diagnose the real commercial problem and build a measurable growth and sales system.",
+      ar: "شراكة استراتيجية وبناء إدارة المبيعات من الهيكل والتوظيف والعمليات حتى CRM وKPIs والعمولات.",
+      en: "Strategic partnership and building the sales function, from structure, hiring and processes to CRM, KPIs and commissions.",
     },
     whatsappMessage: {
       ar: "مرحبًا، أنا مهتم بخدمة تطوير الأعمال وبناء نظام المبيعات للشركات، وأرغب في معرفة التفاصيل.",
@@ -27,10 +27,10 @@ export const SERVICES: ServiceDef[] = [
   {
     key: "corporate_training",
     path: "/corporate-training",
-    name: { ar: "البرنامج السنوي لتطوير المبيعات للشركات", en: "Annual Corporate Sales Training" },
+    name: { ar: "تدريب الشركات وفرق المبيعات", en: "Corporate Training — Online & Offline" },
     short: {
-      ar: "برنامج سنوي على ثلاثة مستويات: صاحب الشركة، مدير المبيعات، وفريق المبيعات.",
-      en: "A year-long program across three levels: owner, sales manager and sales team.",
+      ar: "برامج تدريبية حضورية وعن بُعد، مصممة حسب طبيعة نشاط الشركة وتحدياتها الفعلية.",
+      en: "In-person and remote programs, designed around the company's business and its actual challenges.",
     },
     whatsappMessage: {
       ar: "مرحبًا، أنا مهتم بالبرنامج السنوي لتطوير المبيعات لفريق شركتي، وأرغب في معرفة التفاصيل.",
@@ -53,10 +53,10 @@ export const SERVICES: ServiceDef[] = [
   {
     key: "academy",
     path: "/academy",
-    name: { ar: "أكاديمية وأدوات المبيعات", en: "Sales Academy & Toolkit" },
+    name: { ar: "الأكاديمية: تدريب وتطوير الأفراد", en: "Academy: Individual Training — Online" },
     short: {
-      ar: "برامج وأدوات عملية للمبيعات والإدارة. سجّل اهتمامك ليصلك الإطلاق.",
-      en: "Practical sales and management programs and tools. Register your interest.",
+      ar: "برامج تعليمية وتطبيقية في المبيعات والتفاوض وتطوير الأعمال. سجّل اهتمامك ليصلك الإطلاق.",
+      en: "Practical programs in sales, negotiation and business development. Register your interest.",
     },
     whatsappMessage: {
       ar: "مرحبًا، أنا مهتم بأكاديمية وأدوات المبيعات، وأحب أعرف عند الإطلاق.",
@@ -66,10 +66,10 @@ export const SERVICES: ServiceDef[] = [
   {
     key: "real_estate",
     path: "/real-estate",
-    name: { ar: "استشارات عقارية", en: "Real Estate Consultations" },
+    name: { ar: "الاستشارات العقارية", en: "Real Estate Advisory" },
     short: {
-      ar: "استشارات للمصريين بالخارج لفهم السوق وتقييم الفرص قبل قرار الشراء.",
-      en: "Advisory for Egyptians abroad to understand the market and evaluate opportunities.",
+      ar: "قرارات عقارية مدروسة للسكن والاستثمار وفقًا لأهدافك وقدراتك المالية.",
+      en: "Well-informed property decisions for living or investment, based on your goals and financial capacity.",
     },
     whatsappMessage: {
       ar: "مرحبًا، أنا مقيم بالخارج ومهتم باستشارة عقارية بخصوص الشراء في مصر.",

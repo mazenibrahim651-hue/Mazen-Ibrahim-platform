@@ -12,8 +12,8 @@ export async function generateMetadata() {
     path: "/about",
     title: { ar: "عن مازن إبراهيم", en: "About Mazen Ibrahim" },
     description: {
-      ar: "مازن إبراهيم، استراتيجي نمو الأعمال وباني أنظمة المبيعات، بخبرة أكثر من ١٥ سنة في المبيعات وأكثر من ١٠٥٠٠ اجتماع مع عملاء.",
-      en: "Mazen Ibrahim, Business Growth Strategist and Sales System Builder, with 15+ years in sales and 10,500+ client meetings.",
+      ar: "مازن إبراهيم، استراتيجي نمو الأعمال وباني أنظمة المبيعات، بخبرة أكثر من ١٥ سنة في المبيعات وأكثر من ١٠٥٠٠ اجتماع بيعي مع العملاء.",
+      en: "Mazen Ibrahim, Business Growth Strategist and Sales System Builder, with 15+ years in sales and 10,500+ sales meetings with clients.",
     },
   });
 }

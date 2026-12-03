@@ -209,7 +209,7 @@ export default async function CorporateTrainingPage() {
       />
       <Hero
         serviceType="corporate_training"
-        eyebrow={lang === "ar" ? "البرنامج السنوي لتطوير المبيعات للشركات" : "Annual Sales Development Program"}
+        eyebrow={lang === "ar" ? "تدريب الشركات وفرق المبيعات · حضوري وأونلاين" : "Corporate Training · Online & Offline"}
         title={
           lang === "ar" ? (
             <>فريق المبيعات مش محتاج معلومات أكتر وبس، محتاج نظام يقدر يطبقه، ومدير يقدر يقيس أداءه.</>
@@ -219,8 +219,8 @@ export default async function CorporateTrainingPage() {
         }
         body={
           lang === "ar"
-            ? "برنامج تطوير سنوي يعمل على ثلاثة مستويات: صاحب الشركة، مدير المبيعات، وفريق المبيعات."
-            : "A year-long development program that works on three levels: the business owner, the sales manager and the sales team."
+            ? "برامج تدريبية حضورية وعن بُعد، مصممة حسب طبيعة نشاط الشركة وتحدياتها الفعلية، وأوسعها برنامج تطوير سنوي على ثلاثة مستويات: صاحب الشركة، مدير المبيعات، وفريق المبيعات."
+            : "In-person and remote programs designed around your company's business and actual challenges, up to a year-long development program on three levels: the business owner, the sales manager and the sales team."
         }
         cta={cta}
         aside={

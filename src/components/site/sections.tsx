@@ -45,8 +45,8 @@ export function Hero({
 
 export function TrustFacts({ lang, light }: { lang: Lang; light?: boolean }) {
   const facts = [
-    { n: "+15", l: { ar: "سنة خبرة في المبيعات", en: "years in sales" } },
-    { n: "+10,500", l: { ar: "اجتماع مع عملاء", en: "client meetings" } },
+    { n: "+15", l: { ar: "سنة خبرة", en: "years of experience" } },
+    { n: "+10,500", l: { ar: "اجتماع بيعي مع العملاء", en: "sales meetings with clients" } },
     { n: lang === "ar" ? "مصر · السعودية · الخليج" : "Egypt · KSA · Gulf", l: { ar: "الأسواق", en: "markets served" } },
   ];
   return (
@@ -65,7 +65,7 @@ export function TrustFacts({ lang, light }: { lang: Lang; light?: boolean }) {
 
 export function ProcessSteps({ steps, lang }: { steps: { title: L; body: L }[]; lang: Lang }) {
   return (
-    <ol className={cx("mt-10 grid gap-4 sm:grid-cols-2", steps.length === 5 ? "lg:grid-cols-5" : "lg:grid-cols-4")}>
+    <ol className={cx("mt-10 grid gap-4 sm:grid-cols-2", steps.length === 5 ? "lg:grid-cols-5" : steps.length === 6 ? "lg:grid-cols-3" : "lg:grid-cols-4")}>
       {steps.map((s, i) => (
         <li key={s.title.en} className="rounded-xl border border-line bg-white p-6">
           <span className="tabular text-sm font-bold text-gold-700" dir="ltr">

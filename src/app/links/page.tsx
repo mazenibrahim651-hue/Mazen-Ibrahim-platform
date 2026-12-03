@@ -23,10 +23,10 @@ export async function generateMetadata() {
 
 const LINK_LABELS: Record<string, { ar: string; en: string }> = {
   business_growth: { ar: "تطوير الأعمال وبناء أنظمة المبيعات", en: "Business Growth & Sales Systems" },
-  corporate_training: { ar: "التدريب السنوي للشركات", en: "Annual Corporate Training" },
+  corporate_training: { ar: "تدريب الشركات وفرق المبيعات", en: "Corporate Training" },
   consultation: { ar: "جلسات استشارية فردية", en: "1:1 Business Consultations" },
-  academy: { ar: "أكاديمية وأدوات المبيعات", en: "Sales Academy & Toolkit" },
-  real_estate: { ar: "استشارات عقارية", en: "Real Estate Consultations" },
+  academy: { ar: "الأكاديمية: تدريب الأفراد", en: "Academy: Individual Training" },
+  real_estate: { ar: "الاستشارات العقارية", en: "Real Estate Advisory" },
 };
 
 export default async function LinksPage() {
@@ -59,7 +59,7 @@ export default async function LinksPage() {
             <span className="tabular font-bold text-navy" dir="ltr">+15</span> {lang === "ar" ? "سنة خبرة" : "years of experience"}
           </li>
           <li className="rounded-full border border-line bg-white px-3 py-1 text-ink">
-            <span className="tabular font-bold text-navy" dir="ltr">+10,500</span> {lang === "ar" ? "اجتماع مع عملاء" : "client meetings"}
+            <span className="tabular font-bold text-navy" dir="ltr">+10,500</span> {lang === "ar" ? "اجتماع بيعي مع العملاء" : "sales meetings with clients"}
           </li>
         </ul>
         <SocialRow social={settings.social} className="mt-5 justify-center text-navy" />

@@ -6,11 +6,13 @@ import { SOCIAL_LABELS, SocialIcon } from "@/components/site/social-icons";
 import { Container, cx } from "@/components/site/ui";
 
 const NAV = [
+  { path: "/", ar: "الرئيسية", en: "Home" },
   { path: "/business-growth", ar: "تطوير الأعمال", en: "Business Growth" },
   { path: "/corporate-training", ar: "تدريب الشركات", en: "Corporate Training" },
-  { path: "/consultation", ar: "الاستشارات", en: "Consultations" },
+  { path: "/academy", ar: "الأكاديمية", en: "Academy" },
+  { path: "/real-estate", ar: "الاستشارات العقارية", en: "Real Estate" },
   { path: "/about", ar: "عن مازن", en: "About" },
-  { path: "/contact", ar: "تواصل", en: "Contact" },
+  { path: "/contact", ar: "تواصل معنا", en: "Contact" },
 ];
 
 export function LangSwitch({ lang, path, className }: { lang: Lang; path: string; className?: string }) {
@@ -124,17 +126,17 @@ export function SiteFooter({ lang, settings }: { lang: Lang; settings: PublicSet
           <p className="mb-3 text-sm font-semibold text-gold">{lang === "ar" ? "الخدمات" : "Services"}</p>
           <ul className="space-y-2 text-sm text-white/80">
             <li><Link href={L("/business-growth")} className="hover:text-white">{lang === "ar" ? "تطوير الأعمال وأنظمة المبيعات" : "Business Growth & Sales Systems"}</Link></li>
-            <li><Link href={L("/corporate-training")} className="hover:text-white">{lang === "ar" ? "البرنامج السنوي لتدريب الشركات" : "Annual Corporate Training"}</Link></li>
+            <li><Link href={L("/corporate-training")} className="hover:text-white">{lang === "ar" ? "تدريب الشركات وفرق المبيعات" : "Corporate Training"}</Link></li>
             <li><Link href={L("/consultation")} className="hover:text-white">{lang === "ar" ? "جلسات استشارية فردية" : "1:1 Consultations"}</Link></li>
-            <li><Link href={L("/academy")} className="hover:text-white">{lang === "ar" ? "أكاديمية المبيعات" : "Sales Academy"}</Link></li>
-            <li><Link href={L("/real-estate")} className="hover:text-white">{lang === "ar" ? "استشارات عقارية" : "Real Estate Consultations"}</Link></li>
+            <li><Link href={L("/academy")} className="hover:text-white">{lang === "ar" ? "الأكاديمية: تدريب الأفراد" : "Academy: Individual Training"}</Link></li>
+            <li><Link href={L("/real-estate")} className="hover:text-white">{lang === "ar" ? "الاستشارات العقارية" : "Real Estate Advisory"}</Link></li>
           </ul>
         </nav>
         <nav aria-label={lang === "ar" ? "روابط" : "Links"}>
           <p className="mb-3 text-sm font-semibold text-gold">{lang === "ar" ? "روابط" : "Links"}</p>
           <ul className="space-y-2 text-sm text-white/80">
             <li><Link href={L("/about")} className="hover:text-white">{lang === "ar" ? "عن مازن" : "About"}</Link></li>
-            <li><Link href={L("/contact")} className="hover:text-white">{lang === "ar" ? "تواصل" : "Contact"}</Link></li>
+            <li><Link href={L("/contact")} className="hover:text-white">{lang === "ar" ? "تواصل معنا" : "Contact"}</Link></li>
             <li><Link href={L("/privacy")} className="hover:text-white">{lang === "ar" ? "سياسة الخصوصية" : "Privacy policy"}</Link></li>
             <li><Link href={L("/terms")} className="hover:text-white">{lang === "ar" ? "الشروط والأحكام" : "Terms"}</Link></li>
           </ul>

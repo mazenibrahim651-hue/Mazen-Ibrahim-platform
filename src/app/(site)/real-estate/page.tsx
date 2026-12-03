@@ -32,7 +32,7 @@ export default async function RealEstatePage() {
       <PageTracker serviceType="real_estate" />
       <Hero
         serviceType="real_estate"
-        eyebrow={lang === "ar" ? "استشارات عقارية للمصريين بالخارج" : "Real estate advisory for Egyptians abroad"}
+        eyebrow={lang === "ar" ? "الاستشارات العقارية · للسكن والاستثمار" : "Real Estate Advisory · Living & Investment"}
         title={lang === "ar" ? <>قرار شراء عقار في مصر<br />مينفعش يكون مبني على إعلان أو ضغط بيع.</> : <>Buying property in Egypt shouldn&apos;t be decided by an ad or sales pressure.</>}
         body={lang === "ar"
           ? "استشارات عقارية تساعد المصريين بالخارج على فهم السوق، ومقارنة الفرص، وتقييم المخاطر، واتخاذ قرار شراء مناسب لأهدافهم."
