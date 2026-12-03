@@ -14,11 +14,12 @@ import {
   COUNTRIES,
   DECISION_AUTHORITY,
   INDUSTRIES,
-  RE_BUDGETS,
-  RE_LOCATIONS,
+  RE_MARKETS,
   RE_PAYMENT,
   RE_PURPOSES,
+  RE_SEGMENTS,
   RE_TIMELINES,
+  reOptionsForMarket,
   REVENUE_RANGES,
   ROLES,
   SALES_TEAM_SIZES,
@@ -78,11 +79,11 @@ const BUSINESS_STEPS: StepDef[] = [
 ];
 
 const RE_STEPS: StepDef[] = [
-  { key: "contact", title: { ar: "بيانات التواصل", en: "Contact" }, fields: ["full_name", "phone", "country"] },
+  { key: "contact", title: { ar: "بيانات التواصل", en: "Contact" }, fields: ["full_name", "phone", "country", "buyer_segment"] },
   {
     key: "investment",
     title: { ar: "هدف الشراء", en: "Your purchase" },
-    fields: ["investment_purpose", "preferred_location", "budget_range", "payment_method", "start_timeline", "challenge_description"],
+    fields: ["target_market", "investment_purpose", "preferred_location", "budget_range", "payment_method", "start_timeline", "challenge_description"],
   },
   { key: "submit", title: { ar: "الإرسال", en: "Submit" }, fields: ["consent"] },
 ];
@@ -162,6 +163,8 @@ export function LeadForm({
     watch,
     reset,
     setError,
+    getValues,
+    setValue,
     formState: { errors },
   } = form;
 
@@ -217,6 +220,17 @@ export function LeadForm({
     }
     headingRef.current?.focus();
   }, [step]);
+
+  // Real estate: location and budget options follow the chosen market.
+  const reMarket = watch("target_market") as string | undefined;
+  const reOpts = useMemo(() => reOptionsForMarket(reMarket), [reMarket]);
+  useEffect(() => {
+    if (variant !== "real_estate") return;
+    for (const [name, opts] of [["preferred_location", reOpts.locations], ["budget_range", reOpts.budgets]] as const) {
+      const v = getValues(name);
+      if (v && !opts.some((o) => o.value === v)) setValue(name, "");
+    }
+  }, [reOpts, variant, getValues, setValue]);
 
   const current = steps[step];
   const isLast = step === steps.length - 1;
@@ -455,13 +469,15 @@ export function LeadForm({
               placeholder="+9665XXXXXXXX"
             />
             <SelectField {...f("country")} label={lang === "ar" ? "دولة الإقامة" : "Country of residence"} options={COUNTRIES} />
+            <SelectField {...f("buyer_segment")} label={lang === "ar" ? "أقرب وصف ليك" : "Which best describes you?"} options={RE_SEGMENTS} />
           </>
         )}
         {current.key === "investment" && (
           <>
+            <SelectField {...f("target_market")} label={lang === "ar" ? "السوق العقاري المستهدف" : "Target property market"} options={RE_MARKETS} />
             <SelectField {...f("investment_purpose")} label={lang === "ar" ? "هدف الشراء" : "Purpose"} options={RE_PURPOSES} />
-            <SelectField {...f("preferred_location")} label={lang === "ar" ? "المنطقة المفضلة" : "Preferred location"} options={RE_LOCATIONS} />
-            <SelectField {...f("budget_range")} label={lang === "ar" ? "الميزانية" : "Budget range"} options={RE_BUDGETS} />
+            <SelectField {...f("preferred_location")} label={lang === "ar" ? "المنطقة المفضلة" : "Preferred location"} options={reOpts.locations} />
+            <SelectField {...f("budget_range")} label={lang === "ar" ? "الميزانية" : "Budget range"} options={reOpts.budgets} />
             <RadioGroup {...f("payment_method")} label={lang === "ar" ? "كاش ولا تقسيط؟" : "Cash or installments?"} options={RE_PAYMENT} />
             <SelectField {...f("start_timeline")} label={lang === "ar" ? "توقيت الشراء" : "Purchase timeline"} options={RE_TIMELINES} />
             <TextArea {...f("challenge_description")} label={lang === "ar" ? "ملاحظات إضافية" : "Additional notes"} optional rows={3} />

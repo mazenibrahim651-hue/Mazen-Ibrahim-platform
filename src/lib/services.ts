@@ -72,8 +72,8 @@ export const SERVICES: ServiceDef[] = [
       en: "Well-informed property decisions for living or investment, based on your goals and financial capacity.",
     },
     whatsappMessage: {
-      ar: "مرحبًا، أنا مقيم بالخارج ومهتم باستشارة عقارية بخصوص الشراء في مصر.",
-      en: "Hello, I live abroad and I'm interested in a real estate consultation about buying in Egypt.",
+      ar: "مرحبًا، أنا مهتم باستشارة عقارية بخصوص شراء أو استثمار عقاري، وأحب أعرف الخطوات.",
+      en: "Hello, I'm interested in a real estate consultation about buying or investing in property and would like to know the next steps.",
     },
   },
 ];

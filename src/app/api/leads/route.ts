@@ -179,6 +179,8 @@ export async function POST(req: NextRequest) {
     };
     if (d.service_type === "real_estate") {
       metadata.real_estate = {
+        buyer_segment: d.buyer_segment,
+        target_market: d.target_market,
         investment_purpose: d.investment_purpose,
         preferred_location: d.preferred_location,
         payment_method: d.payment_method,

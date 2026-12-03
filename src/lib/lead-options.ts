@@ -111,6 +111,20 @@ export const START_TIMELINES: Opt[] = [
 ];
 
 // ---- Real estate ----
+export const RE_SEGMENTS: Opt[] = [
+  { value: "home_buyer", ar: "مشتري عقار للسكن", en: "Buying a home to live in" },
+  { value: "investor", ar: "مستثمر عقاري", en: "Real estate investor" },
+  { value: "egyptian_abroad", ar: "مصري مقيم بالخارج", en: "Egyptian living abroad" },
+  { value: "other", ar: "غير ذلك", en: "Other" },
+];
+
+export const RE_MARKETS: Opt[] = [
+  { value: "egypt", ar: "السوق المصري", en: "Egypt" },
+  { value: "saudi", ar: "السوق السعودي", en: "Saudi Arabia" },
+  { value: "both", ar: "السوقين", en: "Both" },
+  { value: "not_sure", ar: "مش متأكد / محتاج نصيحة", en: "Not sure / need advice" },
+];
+
 export const RE_PURPOSES: Opt[] = [
   { value: "residence", ar: "سكن شخصي / للعائلة", en: "Personal / family residence" },
   { value: "rental", ar: "استثمار بعائد إيجاري", en: "Investment for rental income" },
@@ -119,23 +133,53 @@ export const RE_PURPOSES: Opt[] = [
   { value: "mixed", ar: "أكثر من هدف", en: "Mixed purpose" },
 ];
 
-export const RE_LOCATIONS: Opt[] = [
-  { value: "new_cairo", ar: "القاهرة الجديدة", en: "New Cairo" },
-  { value: "new_capital", ar: "العاصمة الإدارية", en: "New Administrative Capital" },
-  { value: "west_cairo", ar: "الشيخ زايد / ٦ أكتوبر", en: "Sheikh Zayed / 6th of October" },
-  { value: "north_coast", ar: "الساحل الشمالي", en: "North Coast" },
-  { value: "red_sea", ar: "العين السخنة / البحر الأحمر", en: "Ain Sokhna / Red Sea" },
-  { value: "not_sure", ar: "مش محدد / محتاج نصيحة", en: "Not sure / need advice" },
+export const RE_LOCATIONS_EG: Opt[] = [
+  { value: "new_cairo", ar: "مصر · القاهرة الجديدة", en: "Egypt · New Cairo" },
+  { value: "new_capital", ar: "مصر · العاصمة الإدارية", en: "Egypt · New Administrative Capital" },
+  { value: "west_cairo", ar: "مصر · الشيخ زايد / ٦ أكتوبر", en: "Egypt · Sheikh Zayed / 6th of October" },
+  { value: "north_coast", ar: "مصر · الساحل الشمالي", en: "Egypt · North Coast" },
+  { value: "red_sea", ar: "مصر · العين السخنة / البحر الأحمر", en: "Egypt · Ain Sokhna / Red Sea" },
 ];
 
-export const RE_BUDGETS: Opt[] = [
+export const RE_LOCATIONS_SA: Opt[] = [
+  { value: "riyadh", ar: "السعودية · الرياض", en: "Saudi Arabia · Riyadh" },
+  { value: "jeddah", ar: "السعودية · جدة", en: "Saudi Arabia · Jeddah" },
+  { value: "eastern", ar: "السعودية · الدمام / الخبر", en: "Saudi Arabia · Dammam / Khobar" },
+  { value: "other_sa", ar: "السعودية · مدينة أخرى", en: "Saudi Arabia · Other city" },
+];
+
+const RE_NOT_SURE: Opt = { value: "not_sure", ar: "مش محدد / محتاج نصيحة", en: "Not sure / need advice" };
+
+export const RE_LOCATIONS: Opt[] = [...RE_LOCATIONS_EG, ...RE_LOCATIONS_SA, RE_NOT_SURE];
+
+export const RE_BUDGETS_EGP: Opt[] = [
   { value: "lt5m", ar: "أقل من ٥ مليون جنيه", en: "Under EGP 5M" },
   { value: "5-10m", ar: "٥ – ١٠ مليون جنيه", en: "EGP 5–10M" },
   { value: "10-20m", ar: "١٠ – ٢٠ مليون جنيه", en: "EGP 10–20M" },
   { value: "20-40m", ar: "٢٠ – ٤٠ مليون جنيه", en: "EGP 20–40M" },
   { value: "40m+", ar: "أكثر من ٤٠ مليون جنيه", en: "Over EGP 40M" },
-  { value: "not_sure", ar: "لسه مش محدد", en: "Not decided yet" },
 ];
+
+export const RE_BUDGETS_SAR: Opt[] = [
+  { value: "sar_lt1m", ar: "أقل من ١ مليون ريال", en: "Under SAR 1M" },
+  { value: "sar_1-2m", ar: "١ – ٢ مليون ريال", en: "SAR 1–2M" },
+  { value: "sar_2-4m", ar: "٢ – ٤ مليون ريال", en: "SAR 2–4M" },
+  { value: "sar_4m+", ar: "أكثر من ٤ مليون ريال", en: "Over SAR 4M" },
+];
+
+const RE_BUDGET_NOT_SURE: Opt = { value: "not_sure", ar: "لسه مش محدد", en: "Not decided yet" };
+
+export const RE_BUDGETS: Opt[] = [...RE_BUDGETS_EGP, ...RE_BUDGETS_SAR, RE_BUDGET_NOT_SURE];
+
+/** Location and budget options shown for the chosen target market. */
+export function reOptionsForMarket(market: string | undefined) {
+  const eg = market === "egypt";
+  const sa = market === "saudi";
+  return {
+    locations: eg ? [...RE_LOCATIONS_EG, RE_NOT_SURE] : sa ? [...RE_LOCATIONS_SA, RE_NOT_SURE] : RE_LOCATIONS,
+    budgets: eg ? [...RE_BUDGETS_EGP, RE_BUDGET_NOT_SURE] : sa ? [...RE_BUDGETS_SAR, RE_BUDGET_NOT_SURE] : RE_BUDGETS,
+  };
+}
 
 export const RE_PAYMENT: Opt[] = [
   { value: "cash", ar: "كاش", en: "Cash" },

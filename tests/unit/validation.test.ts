@@ -103,6 +103,8 @@ describe("lead submission schema", () => {
       full_name: "Expat Buyer",
       phone: "+971501234567",
       country: "AE",
+      buyer_segment: "egyptian_abroad",
+      target_market: "egypt",
       investment_purpose: "rental",
       preferred_location: "new_cairo",
       budget_range: "10-20m",
@@ -112,6 +114,12 @@ describe("lead submission schema", () => {
     };
     expect(leadSubmissionSchema.safeParse(re).success).toBe(true);
     expect(leadSubmissionSchema.safeParse({ ...re, budget_range: "1b" }).success).toBe(false);
+    // Saudi market buyer with a SAR budget
+    expect(
+      leadSubmissionSchema.safeParse({ ...re, country: "SA", buyer_segment: "home_buyer", target_market: "saudi", preferred_location: "riyadh", budget_range: "sar_1-2m" }).success,
+    ).toBe(true);
+    expect(leadSubmissionSchema.safeParse({ ...re, buyer_segment: undefined }).success).toBe(false);
+    expect(leadSubmissionSchema.safeParse({ ...re, target_market: "mars" }).success).toBe(false);
   });
 
   it("validates academy interest with optional email", () => {
