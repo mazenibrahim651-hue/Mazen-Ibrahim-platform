@@ -86,3 +86,4 @@ export const SERVICE_LABEL_EN: Record<string, string> = Object.fromEntries(
   SERVICES.map((s) => [s.key, s.name.en]),
 );
 SERVICE_LABEL_EN.general = "General";
+SERVICE_LABEL_EN.webinar = "Webinar";

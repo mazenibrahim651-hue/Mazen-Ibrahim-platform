@@ -10,6 +10,12 @@
   --color-muted: #667085;
   --color-line: #e1ded6;
 
+  /* Webinar funnel identity (from the campaign poster): black, red, white */
+  --color-wblack: #0b0b0d;
+  --color-wcoal: #17171b;
+  --color-wred: #e0101d; /* white text on this red: 4.9:1 */
+  --color-wred-700: #b00b16; /* red text on white: 6.6:1 */
+
   --font-sans: var(--font-inter), var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
   --font-arabic: var(--font-plex-arabic), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/env";
 import { localePath } from "@/lib/i18n";
 
-const PAGES = ["/", "/links", "/business-growth", "/corporate-training", "/consultation", "/academy", "/real-estate", "/about", "/contact"];
+const PAGES = ["/", "/links", "/business-growth", "/corporate-training", "/consultation", "/academy", "/real-estate", "/about", "/contact", "/webinar"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return PAGES.map((p) => ({

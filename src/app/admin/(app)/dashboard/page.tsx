@@ -53,6 +53,16 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
     .order("next_follow_up")
     .limit(15);
 
+  // Webinars that are open/closed, not yet over, and still have no join link.
+  const { data: missingUrl } = await supabase
+    .from("webinars")
+    .select("id, title_en, starts_at")
+    .neq("registration_status", "draft")
+    .is("meeting_url", null)
+    .gte("starts_at", new Date(Date.now() - 6 * 3600_000).toISOString())
+    .order("starts_at")
+    .limit(5);
+
   const all = leads || [];
   const count = (s: string) => all.filter((l) => l.status === s).length;
   const won = count("won");
@@ -92,6 +102,12 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       </div>
       {sp.e === "owner_only" && <p role="alert" className="mt-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">That area is restricted to the owner.</p>}
       {error && <p role="alert" className="mt-4 rounded-lg bg-rose-50 p-3 text-sm text-rose-800">Could not load leads.</p>}
+      {(missingUrl || []).map((w) => (
+        <p key={w.id} role="alert" className="mt-4 rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">
+          Webinar <b>{w.title_en}</b> (<LocalTime iso={w.starts_at} />) has no meeting URL yet — reminders are on hold.{" "}
+          <Link href={`/admin/webinars/${w.id}`} className="font-semibold underline">Add it</Link>
+        </p>
+      ))}
 
       <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-8">
         <Stat label="Total leads" value={all.length} />

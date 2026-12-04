@@ -14,7 +14,7 @@ export type LeadFilters = {
   page?: string;
 };
 
-export const SERVICE_KEYS = ["business_growth", "corporate_training", "consultation", "academy", "real_estate", "general"];
+export const SERVICE_KEYS = ["business_growth", "corporate_training", "consultation", "academy", "real_estate", "general", "webinar"];
 export const SOURCES = ["instagram", "tiktok", "linkedin", "youtube", "whatsapp", "google", "facebook", "x", "direct", "referral"];
 export const PAGE_SIZE = 50;
 

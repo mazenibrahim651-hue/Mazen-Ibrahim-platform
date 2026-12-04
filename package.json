@@ -11,7 +11,8 @@
     "test": "vitest run tests/unit",
     "test:rls": "vitest run tests/rls",
     "test:e2e": "playwright test",
-    "staff:create": "node scripts/create-staff.mjs"
+    "staff:create": "node scripts/create-staff.mjs",
+    "test:sql": "bash scripts/test-sql.sh"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
