@@ -13,6 +13,7 @@ import { FollowUpInput, LocalTime } from "@/components/admin/client";
 import { PriorityBadge, StatusBadge, waLink } from "@/components/admin/ui";
 import { WhatsAppIcon } from "@/components/site/social-icons";
 import { addNote, deleteLead, updateLead } from "../../actions";
+import { ATTENDANCE_LABEL, PROFESSIONAL_CATEGORIES, PROGRAM_LABEL, SEGMENT_LABEL, TEAM_SIZES, WEBINAR_INDUSTRIES, optLabel, type RecommendedProgram, type Segment } from "@/lib/webinar/options";
 
 export const metadata = { title: "Lead" };
 
@@ -47,7 +48,7 @@ export default async function LeadDetailPage({
   const { data: lead } = await supabase.from("leads").select("*").eq("id", id).maybeSingle();
   if (!lead) notFound();
 
-  const [{ data: activities }, { data: staffList }, { data: related }] = await Promise.all([
+  const [{ data: activities }, { data: staffList }, { data: related }, { data: webinarRegs }] = await Promise.all([
     supabase.from("lead_activities").select("id, created_at, type, body, actor_id").eq("lead_id", id).order("created_at", { ascending: false }).limit(200),
     supabase.from("profiles").select("id, full_name, email, is_active"),
     supabase
@@ -56,12 +57,25 @@ export default async function LeadDetailPage({
       .neq("id", id)
       .or(lead.email ? `phone.eq."${lead.phone}",email.eq."${lead.email}"` : `phone.eq."${lead.phone}"`)
       .limit(10),
+    supabase
+      .from("webinar_registrations")
+      .select("id, created_at, webinar_id, professional_category, segment, recommended_program, job_title, company_name, team_size, industry, phone, consent_marketing, attendance_status, registration_status, webinars(title_en, starts_at)")
+      .eq("lead_id", id)
+      .order("created_at", { ascending: false })
+      .limit(20),
   ]);
   const names = new Map((staffList || []).map((s) => [s.id, s.full_name || s.email || "Staff"]));
   const breakdown = (lead.metadata?.score_breakdown || {}) as Record<string, number>;
   const re = (lead.metadata?.real_estate || {}) as Record<string, string>;
   const isRE = lead.service_type === "real_estate";
   const isAcademy = lead.service_type === "academy";
+  const isWebinar = lead.service_type === "webinar";
+  type WebinarReg = {
+    id: string; created_at: string; webinar_id: string; professional_category: string; segment: string; recommended_program: string;
+    job_title: string; company_name: string | null; team_size: string | null; industry: string; phone: string; consent_marketing: boolean;
+    attendance_status: string; registration_status: string; webinars: { title_en: string; starts_at: string } | null;
+  };
+  const wRegs = (webinarRegs || []) as unknown as WebinarReg[];
   const challenges = Array.isArray(lead.main_challenges) ? (lead.main_challenges as string[]) : [];
 
   return (
@@ -110,7 +124,31 @@ export default async function LeadDetailPage({
             </dl>
           </section>
 
-          {!isRE && !isAcademy && (
+          {wRegs.length > 0 && (
+            <section className="rounded-xl border border-line bg-white p-5" aria-labelledby="web-h">
+              <h2 id="web-h" className="font-bold text-navy">Webinar registrations</h2>
+              <ul className="mt-2 divide-y divide-line">
+                {wRegs.map((r) => (
+                  <li key={r.id} className="py-3 text-sm">
+                    <Link href={`/admin/webinars/${r.webinar_id}?q=${encodeURIComponent(lead.full_name)}`} className="font-semibold text-navy underline">{r.webinars?.title_en ?? "Webinar"}</Link>
+                    <span className="text-muted"> · registered <LocalTime iso={r.created_at} withTime={false} /></span>
+                    <dl className="mt-1 divide-y divide-line">
+                      <Row label="Category" value={`${optLabel(PROFESSIONAL_CATEGORIES, r.professional_category)} · ${SEGMENT_LABEL[r.segment as Segment] ?? r.segment}`} />
+                      <Row label="Recommended" value={PROGRAM_LABEL[r.recommended_program as RecommendedProgram]?.en ?? r.recommended_program} />
+                      <Row label="Job title" value={r.job_title} />
+                      <Row label="Company / team" value={[r.company_name, r.team_size ? `team ${optLabel(TEAM_SIZES, r.team_size)}` : ""].filter(Boolean).join(" · ")} />
+                      <Row label="Industry" value={optLabel(WEBINAR_INDUSTRIES, r.industry)} />
+                      <Row label="Mobile" value={<span dir="ltr">{r.phone}</span>} />
+                      <Row label="Marketing consent" value={r.consent_marketing ? "Yes" : "No"} />
+                      <Row label="Attendance" value={`${ATTENDANCE_LABEL[r.attendance_status as keyof typeof ATTENDANCE_LABEL] ?? r.attendance_status}${r.registration_status === "cancelled" ? " (cancelled)" : ""}`} />
+                    </dl>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {!isRE && !isAcademy && !isWebinar && (
             <section className="rounded-xl border border-line bg-white p-5" aria-labelledby="biz-h">
               <h2 id="biz-h" className="font-bold text-navy">Business & decision</h2>
               <dl className="mt-2 divide-y divide-line">
@@ -143,6 +181,7 @@ export default async function LeadDetailPage({
             </section>
           )}
 
+          {!isWebinar && (
           <section className="rounded-xl border border-line bg-white p-5" aria-labelledby="ch-h">
             <h2 id="ch-h" className="font-bold text-navy">{isAcademy ? "Interests" : isRE ? "Notes from applicant" : "Commercial challenge"}</h2>
             {challenges.length > 0 && (
@@ -154,6 +193,7 @@ export default async function LeadDetailPage({
             )}
             <p className="mt-3 text-sm whitespace-pre-wrap text-ink" dir="auto">{lead.challenge_description || "—"}</p>
           </section>
+          )}
 
           <section className="rounded-xl border border-line bg-white p-5" aria-labelledby="attr-h">
             <h2 id="attr-h" className="font-bold text-navy">Attribution & scoring</h2>

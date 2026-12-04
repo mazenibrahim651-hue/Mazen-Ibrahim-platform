@@ -74,3 +74,25 @@ npm test && npm run test:rls && npm run test:e2e
 ```
 
 (Load `.env.local` and the `TEST_SUPABASE_*` variables first; set `PW_CHROMIUM_PATH` if browsers are preinstalled.)
+
+---
+
+# Test report — Webinar funnel (4 Dec 2026)
+
+Run in a cloud dev container. Docker images for the Supabase local stack could not be pulled there, so the
+database was tested on **native PostgreSQL 16** with the real migrations plus a minimal auth stub
+(`tests/sql/auth_stub.sql`, same `auth.uid()` semantics as Supabase). No hosted Supabase project, Resend
+account or Vercel deployment was available to these tests.
+
+| Check | Command | Result |
+| --- | --- | --- |
+| TypeScript | `npm run typecheck` | ✅ 0 errors |
+| ESLint | `npm run lint` | ✅ 0 errors, 0 warnings |
+| Production build | `npm run build` | ✅ `/webinar` 157 kB first load |
+| Unit tests (all) | `npm test` | ✅ 80 / 80 (37 new: segmentation, prices, email normalisation, phone composition + mobile rules, server/client schemas, time zones incl. Egypt DST, email windows, retry, consent-gated offers, template escaping, featured webinar, signed links, cron secret, admin filters) |
+| Database: constraints, RLS, column privileges | `npm run test:sql` | ✅ all assertions (anon reads public webinar fields only — never `meeting_url`/offers; no access to registrations/email log; outsider sees nothing; assistant reads + updates attendance only, cannot edit contact/consent, webinars or email log; owner manages; deactivated staff lose access; duplicate email, missing company, missing consent, non-E.164 phone, duplicate email kind all rejected; seed = 18:00 UTC = 9 PM Riyadh = 8 PM Cairo). Verified the suite fails when `meeting_url` is granted to anon. |
+| Browser (Chrome, production build) | `npx playwright test tests/e2e/webinar.spec.ts` | ✅ 11 / 11 — AR RTL + EN LTR content, times, poster, no prices on page; form above the fold on 390×844; no horizontal scroll at 320–1280 px (AR+EN); validation messages; conditional company/team fields; WhatsApp toggle; dial code follows country; owner / manager (separate WhatsApp) / English beginner payloads; duplicate, server-error and closed states; admin requires sign-in; cross-origin 403; invalid 422 without echo |
+| API without database | `curl` | ✅ 503 `not_configured` (no false success), honeypot silently accepted, cron 503 without `CRON_SECRET` |
+
+Not tested here: the API → PostgREST → database path end to end (insert + CRM link), real email delivery,
+Vercel Cron / pg_cron triggering, and admin pages signed in. Smoke-test these after setup (see `WEBINAR_SETUP.md`).

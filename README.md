@@ -22,7 +22,8 @@ Zod · React Hook Form · Lucide · Vitest · Playwright. Designed for Vercel.
 | Lead capture | `POST /api/leads` — Zod validation, honeypot, timing check, same-origin check, in-memory + DB rate limit, idempotent `submission_id`, 24h duplicate detection, scoring |
 | Analytics | Consent-gated GA4 + Meta Pixel + first-party `analytics_events`; UTM/first-touch/last-touch attribution; PII allow-list |
 | Admin | `/admin/login`, `/admin/dashboard`, `/admin/leads`, `/admin/leads/[id]`, `/admin/settings`, CSV + per-lead JSON export |
-| Database | `supabase/migrations/*.sql` (9 tables, RLS, indexes, defaults) |
+| Database | `supabase/migrations/*.sql` (12 tables, RLS, indexes, defaults) |
+| Webinar funnel | `/webinar` + `/en/webinar`, `POST /api/webinar/register`, `/admin/webinars`, email scheduler `/api/cron/webinar-emails` — see `WEBINAR_SETUP.md` |
 
 ## Project layout
 
@@ -54,7 +55,7 @@ npm run dev
 
 ## Scripts
 
-`npm run dev | build | start | lint | typecheck | test | test:rls | test:e2e | staff:create`
+`npm run dev | build | start | lint | typecheck | test | test:rls | test:sql | test:e2e | staff:create`
 
 See `DATABASE_SETUP.md`, `DEPLOYMENT.md` and `TEST_REPORT.md`.
 
