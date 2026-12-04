@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mazen Ibrahim — Personal Brand & Lead Platform
 
-## Getting Started
+Bilingual (Arabic default, RTL / English LTR) acquisition site and lead CRM for Mazen Ibrahim,
+Business Growth Strategist & Sales System Builder.
 
-First, run the development server:
+**Status:** Phase 1 MVP complete on branch `phase-1-mvp`. Not yet deployed.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Stack
+
+Next.js 15 (App Router) · TypeScript · Tailwind CSS 4 · Supabase (Postgres, Auth, RLS) ·
+Zod · React Hook Form · Lucide · Vitest · Playwright. Designed for Vercel.
+
+## What's in Phase 1
+
+| Area | Routes / files |
+| --- | --- |
+| Instagram link hub | `/links` (5 service links, WhatsApp, socials, click tracking) |
+| Landing pages | `/business-growth`, `/corporate-training`, `/consultation` (each with metadata, qualification form, sticky mobile CTA, tracking) |
+| Supporting pages | `/`, `/about`, `/contact`, `/thank-you`, `/privacy` (draft), `/terms` (draft) |
+| Light Phase-2 stubs | `/academy` (register interest, product catalogue from DB), `/real-estate` (qualification form) — so `/links` never 404s |
+| English | Every public page at `/en/...` (middleware rewrite), with hreflang + canonical |
+| Lead capture | `POST /api/leads` — Zod validation, honeypot, timing check, same-origin check, in-memory + DB rate limit, idempotent `submission_id`, 24h duplicate detection, scoring |
+| Analytics | Consent-gated GA4 + Meta Pixel + first-party `analytics_events`; UTM/first-touch/last-touch attribution; PII allow-list |
+| Admin | `/admin/login`, `/admin/dashboard`, `/admin/leads`, `/admin/leads/[id]`, `/admin/settings`, CSV + per-lead JSON export |
+| Database | `supabase/migrations/*.sql` (12 tables, RLS, indexes, defaults) |
+| Webinar funnel | `/webinar` + `/en/webinar`, `POST /api/webinar/register`, `/admin/webinars`, email scheduler `/api/cron/webinar-emails` — see `WEBINAR_SETUP.md` |
+
+## Project layout
+
+```
+src/
+  app/(site)/…          public pages (shared header/footer)
+  app/links/            link hub (no header)
+  app/admin/            login + protected CRM (route group (app))
+  app/api/leads|events  server endpoints (service role, validated)
+  components/forms/     multi-step LeadForm + accessible fields
+  components/site/      design system, sections, consent, tracking
+  lib/                  validation, scoring, attribution, analytics, settings, i18n, supabase clients
+  middleware.ts         /en routing + admin session guard
+supabase/migrations/    versioned SQL
+tests/unit|rls|e2e      Vitest + Playwright
+scripts/create-staff.mjs
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+cp .env.example .env.local          # fill in values
+npx supabase start                   # local Postgres/Auth (Docker), prints keys
+npx supabase db reset                # applies migrations
+node scripts/create-staff.mjs you@example.com owner "Your Name"   # needs env vars
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Scripts
 
-## Learn More
+`npm run dev | build | start | lint | typecheck | test | test:rls | test:sql | test:e2e | staff:create`
 
-To learn more about Next.js, take a look at the following resources:
+See `DATABASE_SETUP.md`, `DEPLOYMENT.md` and `TEST_REPORT.md`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Content rules baked in
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- No invented testimonials, clients, results or certifications. Proof sections render only rows that are
+  `is_verified AND owner_approved AND is_published` (enforced by RLS too).
+- No prices unless the owner enables "show prices" *and* approves a price per service.
+- No response-time promise unless the owner sets one.
+- Established methodologies (SPIN, Gap Selling, Challenger, MEDDPICC, BATNA, ZOPA) are labelled as such
+  and credited; FOX / PASS / CARE are labelled "Program framework" (naming under review). D.E.A.L. is not published.
+- Photos: clearly marked placeholders until the owner pastes real photo URLs in Settings.
